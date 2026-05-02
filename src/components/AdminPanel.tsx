@@ -72,7 +72,7 @@ export default function AdminPanel({ potholes, onUpdate }: { potholes: Pothole[]
                 onClick={() => {
                   setSelectedId(p.id!);
                   setRemarks(p.remarks || '');
-                  setStatus(p.status as PotholeStatus);
+                  setStatus(p.status === PotholeStatus.DETECTED ? PotholeStatus.SENT_TO_GCC : (p.status as PotholeStatus));
                   setAiInsight(null);
                 }}
                 className={`p-3 hover:bg-brand-bg transition-all cursor-pointer flex items-center justify-between group ${selectedId === p.id ? 'bg-brand-accent/30' : ''}`}
@@ -143,7 +143,7 @@ export default function AdminPanel({ potholes, onUpdate }: { potholes: Pothole[]
                   <div className="space-y-2">
                     <label className="font-serif italic text-[10px] opacity-50 uppercase tracking-widest">Target Status</label>
                     <div className="grid grid-cols-1 gap-1">
-                      {[PotholeStatus.VIEWED, PotholeStatus.ACTION_TAKEN].map((s) => (
+                      {[PotholeStatus.SENT_TO_GCC, PotholeStatus.VIEWED, PotholeStatus.ACTION_TAKEN].map((s) => (
                         <button
                           key={s}
                           onClick={() => setStatus(s as PotholeStatus)}

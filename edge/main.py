@@ -48,8 +48,9 @@ def capture_and_monitor():
                     
                     # 3. Get GPS Data (Simulated for this demo)
                     # For real RPi, use 'gpsd' or serial library for NMEA data
-                    lat = 13.0827 + random.uniform(-0.1, 0.1)
-                    lon = 80.2707 + random.uniform(-0.1, 0.1)
+                    # Constrain to Chennai land areas to avoid water bodies
+                    lat = 13.0827 + random.uniform(-0.08, 0.08)
+                    lon = 80.2707 + random.uniform(-0.08, 0.02)
                     
                     # 4. Payload Construction
                     payload = {
